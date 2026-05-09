@@ -1,0 +1,114 @@
+:root {
+    /* COLORES */
+    --clr-green: hsl(75, 94%, 57%);
+    --clr-white: hsl(0, 0%, 100%);
+    --clr-grey-700: hsl(0, 0%, 20%);
+    --clr-grey-800: hsl(0, 0%, 12%);
+    --clr-grey-900: hsl(0, 0%, 8%);
+
+    /* TIPOGRAFÍA */
+    --ff-main: "Inter", sans-serif;
+    --fw-regular: 400;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --fs-body: 0.875rem; /* 14px */
+}
+
+/* RESET */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--ff-main);
+    font-size: var(--fs-body);
+    background-color: var(--clr-grey-900);
+    color: var(--clr-white);
+}
+
+/* LAYOUT */
+.layout {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 1.5rem; /* Margen de seguridad para móviles */
+}
+
+/* COMPONENTE CARD */
+.card {
+    width: 100%;
+    max-width: 24rem; /* ~384px, ideal para este diseño */
+    padding: 2.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--clr-grey-800);
+    text-align: center;
+}
+
+.card__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card__avatar {
+    display: block;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+}
+
+.card__name {
+    font-size: 1.5rem;
+    font-weight: var(--fw-semibold);
+}
+
+.card__location {
+    font-size: var(--fs-body);
+    color: var(--clr-green);
+    font-weight: var(--fw-bold);
+}
+
+.card__description {
+    font-weight: var(--fw-regular);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+/* NAVEGACIÓN */
+.card__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card__link {
+    display: block;
+    background-color: var(--clr-grey-700);
+    color: var(--clr-white);
+    padding-block: 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: var(--fw-bold);
+    text-decoration: none;
+    /* Transición centralizada en el estado base */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ESTADOS ACTIVOS */
+.card__link:hover {
+    background-color: var(--clr-green);
+    color: var(--clr-grey-900);
+    outline: none; /* Quitamos el borde azul por defecto de los navegadores */
+}
+
+.card__link:focus-visible {
+    outline: 2px solid var(--clr-green);
+    outline-offset: 2px;
+}
